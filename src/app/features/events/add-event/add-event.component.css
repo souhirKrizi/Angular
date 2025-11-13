@@ -1,0 +1,3 @@
+/* minimal styling for the add-event form */
+.container { max-width: 900px; }
+.input-group .btn { margin-left: 8px; }

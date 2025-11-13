@@ -1,5 +1,6 @@
 <div  class="container py-4">
   <h2 class="mb-3">Liste des événements</h2>
+  <a class="btn btn-primary mb-3" routerLink="/events/add">Proposer un nouveau événement</a>
   <div class="row g-3">
     <app-card-event appChangeBackground class="col-md-4" *ngFor="let evt of events" [e]="evt" (notif)="likeEvent(evt)" [showButtons]="true">
     </app-card-event>

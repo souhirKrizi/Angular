@@ -1,0 +1,107 @@
+<div class="container py-4">
+  <h3>Ajouter un événement</h3>
+  <form [formGroup]="eventForm" (ngSubmit)="onSubmit()" novalidate>
+
+    <div class="mb-3">
+      <label class="form-label">Titre</label>
+      <input class="form-control" formControlName="title" placeholder="Titre de l'événement">
+      <div class="text-danger small" *ngIf="eventForm.get('title')?.touched && eventForm.get('title')?.invalid">
+        <div *ngIf="eventForm.get('title')?.errors?.['required']">Le titre est obligatoire.</div>
+        <div *ngIf="eventForm.get('title')?.errors?.['minlength']">Le titre doit contenir au moins 5 caractères.</div>
+        <div *ngIf="eventForm.get('title')?.errors?.['pattern']">Le titre ne doit contenir que des lettres et espaces.</div>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <textarea class="form-control" formControlName="description" rows="4" placeholder="Description de l'événement"></textarea>
+      <div class="text-danger small" *ngIf="eventForm.get('description')?.touched && eventForm.get('description')?.invalid">
+        <div *ngIf="eventForm.get('description')?.errors?.['required']">La description est obligatoire.</div>
+        <div *ngIf="eventForm.get('description')?.errors?.['minlength']">La description doit contenir au minimum 30 caractères.</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Date de l'événement</label>
+        <input type="date" class="form-control" formControlName="date">
+        <div class="text-danger small" *ngIf="eventForm.get('date')?.touched && eventForm.get('date')?.invalid">
+          <div *ngIf="eventForm.get('date')?.errors?.['required']">La date est obligatoire.</div>
+          <div *ngIf="eventForm.get('date')?.errors?.['futureDateInvalid']">{{ eventForm.get('date')?.errors?.['futureDateInvalid'] }}</div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Prix</label>
+        <input class="form-control" formControlName="price" placeholder="Prix de l'événement">
+        <div class="text-danger small" *ngIf="eventForm.get('price')?.touched && eventForm.get('price')?.invalid">
+          <div *ngIf="eventForm.get('price')?.errors?.['required']">Le prix est obligatoire.</div>
+          <div *ngIf="eventForm.get('price')?.errors?.['pattern']">Le prix doit être un nombre (ex: 10 ou 10.5).</div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Nombre de places</label>
+        <input type="number" class="form-control" formControlName="nbPlaces" placeholder="Nombre de places">
+        <div class="text-danger small" *ngIf="eventForm.get('nbPlaces')?.touched && eventForm.get('nbPlaces')?.invalid">
+          <div *ngIf="eventForm.get('nbPlaces')?.errors?.['required']">Le nombre de places est obligatoire.</div>
+          <div *ngIf="eventForm.get('nbPlaces')?.errors?.['max']">Le nombre de places doit être inférieur ou égal à 100.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Lieu</label>
+      <input class="form-control" formControlName="place" placeholder="Lieu de l'événement">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">URL de l'image (optionnel)</label>
+      <input class="form-control" formControlName="imageUrl" placeholder="URL de l'image">
+    </div>
+
+    <div class="mb-3" formArrayName="domains">
+      <label class="form-label">Domaines</label>
+      <div *ngFor="let d of domains.controls; let i = index" class="input-group mb-2">
+        <input class="form-control" [formControlName]="i" placeholder="Domaine">
+        <button type="button" class="btn btn-outline-danger" (click)="removeDomain(i)">x</button>
+      </div>
+      <div class="text-danger small" *ngIf="domains.touched && domains.invalid">
+        <div *ngFor="let dc of domains.controls; let i=index">
+          <div *ngIf="dc.touched && dc.errors">
+            <div *ngIf="dc.errors['required']">Le domaine est obligatoire.</div>
+            <div *ngIf="dc.errors['minlength']">Le domaine doit contenir au moins 3 caractères.</div>
+            <div *ngIf="dc.errors['maxlength']">Le domaine doit contenir au maximum 20 caractères.</div>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="btn btn-secondary mt-2" (click)="addDomain()">Ajouter un domaine</button>
+    </div>
+
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5>Adresse détaillée (optionnel)</h5>
+        <div formGroupName="detailedAddress">
+          <div class="mb-2">
+            <label class="form-label">Avenue</label>
+            <input class="form-control" formControlName="street" placeholder="Avenue">
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Ville</label>
+            <input class="form-control" formControlName="city" placeholder="Ville">
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Gouvernorat</label>
+            <input class="form-control" formControlName="governorate" placeholder="Gouvernorat">
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Code postal</label>
+            <input class="form-control" formControlName="zipcode" placeholder="Code postal">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" type="submit" [disabled]="eventForm.invalid">Ajouter</button>
+  </form>
+</div>

@@ -15,4 +15,11 @@ export interface Eventy {
   imageUrl: string;        // Path/URL to the event image
   nbPlaces: number;        // Number of available places
   nbrLike: number;         // Number of likes
+  // Optional detailed address as requested in the workshop (FormGroup nested)
+  detailedAddress?: {
+    street?: string;
+    city?: string;
+    governorate?: string;
+    zipcode?: string;
+  };
 }
